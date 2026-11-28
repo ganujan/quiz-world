@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QUIZ WORLD</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-accueil">
+
+    <main class="conteneur">
+
+        <!-- ACCUEIL -->
+        <section id="accueil" class="carte accueil-premium">
+
+            <header class="haut-accueil">
+                <div class="logo-mini">🌍 QUIZ WORLD</div>
+                <div class="edition">ÉDITION 2026</div>
+            </header>
+
+            <section class="zone-gauche">
+
+                <div class="horloge">
+                    <div id="heure-actuelle">--:--:--</div>
+                    <div id="date-actuelle">Chargement...</div>
+                    <div class="petit-texte">✦ LE TEMPS DU DÉFI ✦</div>
+                </div>
+
+                <div class="signature">
+                    <div class="signature-ligne"></div>
+                    <h3>GANUJAN</h3>
+                    <p class="date-creation">28 NOVEMBRE 2026</p>
+                    <span>QUIZ WORLD © 2026</span>
+                </div>
+
+            </section>
+
+            <section class="zone-joueur">
+
+                <div class="icone-joueur">🎮</div>
+
+                <h2>PRÊT À JOUER ?</h2>
+
+                <p>Entre ton pseudo pour commencer l'aventure.</p>
+
+                <input
+                    type="text"
+                    id="pseudo"
+                    placeholder="Ton pseudo..."
+                    maxlength="20"
+                    autocomplete="off"
+                >
+
+                <button onclick="commencer()">
+                    🚀 COMMENCER À JOUER
+                </button>
+
+                <button class="secondaire" onclick="afficherConnexionAdmin()">
+                    🔐 ESPACE ADMIN
+                </button>
+
+            </section>
+
+        </section>
+
+        <!-- CATÉGORIES -->
+        <section id="categories-page" class="carte" hidden>
+
+            <h1>🌟 CHOISIS TA CATÉGORIE</h1>
+
+            <p id="bienvenue">Bienvenue ! Choisis ta catégorie.</p>
+
+            <div class="categories">
+
+                <button onclick="choisirCategorie('Culture générale')">
+                    🌍 Culture générale
+                </button>
+
+                <button onclick="choisirCategorie('Sciences')">
+                    🔬 Sciences
+                </button>
+
+                <button onclick="choisirCategorie('Musique')">
+                    🎵 Musique
+                </button>
+
+                <button onclick="choisirCategorie('Jeux vidéo')">
+                    🎮 Jeux vidéo
+                </button>
+
+                <button onclick="choisirCategorie('Sport')">
+                    ⚽ Sport
+                </button>
+
+                <button onclick="choisirCategorie('Cinéma')">
+                    🎬 Cinéma
+                </button>
+
+            </div>
+
+            <button class="secondaire" onclick="retourAccueil()">
+                ⬅ Retour à l'accueil
+            </button>
+
+            <button class="secondaire" onclick="afficherClassement()">
+                🏆 Voir le classement
+            </button>
+
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz-page" class="carte" hidden>
+
+            <h1 id="categorie-titre">🌟 QUIZ</h1>
+
+            <!-- PROGRESSION -->
+            <div class="zone-progression">
+
+                <div class="infos-progression">
+                    <p id="numero-question">Question 1 / 10</p>
+                    <p id="pourcentage-progression">0 %</p>
+                </div>
+
+                <div
+                    id="barre-progression"
+                    role="progressbar"
+                    aria-label="Progression du quiz"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                >
+                    <div id="progression-remplissage"></div>
+                </div>
+
+            </div>
+
+            <!-- POINTS -->
+            <div class="zone-points">
+
+                <div id="points-actuels">
+                    ⭐ 0 points
+                </div>
+
+                <div id="animation-points" aria-live="polite"></div>
+
+            </div>
+
+            <h2 id="texte-question">Chargement des questions...</h2>
+
+            <div id="reponses"></div>
+
+            <p id="message-reponse"></p>
+
+        </section>
+
+        <!-- RÉSULTATS -->
+        <section id="resultats-page" class="carte" hidden>
+
+            <div id="celebration"></div>
+
+            <h1 id="titre-resultat">🏆 TON RÉSULTAT</h1>
+
+            <p id="appreciation"></p>
+
+            <h2 id="resultat"></h2>
+
+            <h2 id="note-finale"></h2>
+
+            <button onclick="recommencer()">
+                🔄 Recommencer
+            </button>
+
+            <button onclick="afficherClassement()">
+                🏆 Voir le classement
+            </button>
+
+            <button class="secondaire" onclick="retourCategories()">
+                ⬅ Retour aux catégories
+            </button>
+
+            <button class="secondaire" onclick="retourAccueil()">
+                🏠 Accueil
+            </button>
+
+        </section>
+
+        <!-- CLASSEMENT -->
+        <section id="classement-page" class="carte" hidden>
+
+            <h1>🏆 CLASSEMENT MONDIAL</h1>
+
+            <p>Les meilleurs joueurs de QUIZ WORLD</p>
+
+            <div id="liste-classement">
+                Chargement du classement...
+            </div>
+
+            <button class="secondaire" onclick="retourAccueil()">
+                🏠 Retour à l'accueil
+            </button>
+
+        </section>
+
+        <!-- CONNEXION ADMIN -->
+        <section id="admin-login-page" class="carte" hidden>
+
+            <h1>🔐 ESPACE ADMINISTRATEUR</h1>
+
+            <p>Connecte-toi pour accéder à ton tableau de bord.</p>
+
+            <input
+                type="email"
+                id="admin-email"
+                placeholder="Adresse e-mail"
+                autocomplete="username"
+            >
+
+            <input
+                type="password"
+                id="admin-password"
+                placeholder="Mot de passe"
+                autocomplete="current-password"
+            >
+
+            <p id="admin-message"></p>
+
+            <button onclick="connecterAdmin()">
+                🔓 SE CONNECTER
+            </button>
+
+            <button class="secondaire" onclick="retourAccueil()">
+                ⬅ Retour à l'accueil
+            </button>
+
+        </section>
+
+        <!-- TABLEAU DE BORD ADMIN -->
+        <section id="admin-page" class="carte" hidden>
+
+            <h1>👑 TABLEAU DE BORD ADMIN</h1>
+
+            <p>Bienvenue dans ton espace administrateur.</p>
+
+            <div id="admin-contenu">
+                Chargement des résultats...
+            </div>
+
+            <button class="secondaire" onclick="deconnecterAdmin()">
+                🚪 Se déconnecter
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- HORLOGE -->
+    <script>
+        function actualiserHorloge() {
+
+            const maintenant = new Date();
+
+            document.getElementById("heure-actuelle").textContent =
+                maintenant.toLocaleTimeString("fr-FR");
+
+            document.getElementById("date-actuelle").textContent =
+                maintenant.toLocaleDateString("fr-FR", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+        }
+
+        actualiserHorloge();
+
+        setInterval(actualiserHorloge, 1000);
+    </script>
+
+    <!-- SUPABASE ET JEU -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
